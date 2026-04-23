@@ -1,0 +1,359 @@
+/* --- RESET Y BASES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: #f0f4f8;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR (PANEL IZQUIERDO / SUPERIOR EN MÓVIL) --- */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #09077e 0%, #03013d 100%);
+    color: white;
+    height: 100vh;
+    padding: 25px;
+    position: sticky;
+    top: 0;
+    transition: all 0.3s ease;
+    z-index: 100;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+.logo-container {
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logo {
+    max-width: 140px;
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+.sidebar nav ul { list-style: none; }
+
+.sidebar nav ul li {
+    padding: 14px 18px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar nav ul li:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding-left: 28px;
+    color: #ffcc00; 
+}
+
+/* --- MAIN CONTENT --- */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    color: #09077e;
+    text-transform: uppercase;
+}
+
+/* --- DASHBOARD: CARDS DE RESUMEN --- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-bottom: 4px solid #0c99d1;
+}
+
+.card-icon {
+    font-size: 2rem;
+    background: #f0f4f8;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.card h3 { font-size: 0.9rem; color: #666; text-transform: uppercase; }
+.card p { font-size: 1.5rem; font-weight: 700; color: #09077e; }
+
+/* --- GRID DE ACCIONES --- */
+.section-subtitle {
+    margin: 20px 0;
+    color: #09077e;
+    font-size: 1.3rem;
+    border-left: 5px solid #0c99d1;
+    padding-left: 15px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.action-box {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.action-box:hover { transform: translateY(-5px); }
+
+.box-header {
+    padding: 15px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.box-header.color-clientes { background: #09077e; }
+.box-header.color-productos { background: #0c99d1; }
+.box-header.color-ventas { background: #28a745; }
+
+.box-body { padding: 25px; }
+
+.box-body input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.box-body input:focus { border-color: #0c99d1; }
+
+/* Botones de acción */
+.btn-save {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #f0f4f8;
+    color: #09077e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-save:hover { background: #09077e; color: white; }
+
+.btn-nueva-venta {
+    width: 100%;
+    padding: 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-nueva-venta:hover { background: #218838; }
+
+/* --- TABLAS RESPONSIVAS --- */
+.table-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow-x: auto; /* Permite scroll horizontal en tablas anchas */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 600px; /* Asegura que la tabla no se vea apretada */
+}
+
+table th {
+    text-align: left;
+    padding: 15px;
+    background: #f8fafc;
+    color: #09077e;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- MODAL RESPONSIVO --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(3, 1, 61, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.modal-flotante {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.producto-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 40px;
+    gap: 10px;
+    align-items: center;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.producto-row input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO (MÓVIL Y TABLETS)
+   ========================================= */
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column; /* Sidebar arriba, contenido abajo */
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .logo-container {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+    }
+
+    .sidebar-logo {
+        max-width: 80px;
+    }
+
+    .sidebar nav ul {
+        display: flex;
+        overflow-x: auto; /* Scroll horizontal para el menú */
+        gap: 10px;
+        padding-bottom: 5px;
+    }
+
+    .sidebar nav ul li {
+        white-space: nowrap;
+        padding: 10px 15px;
+        margin: 0;
+        font-size: 0.85rem;
+    }
+
+    .sidebar nav ul li:hover {
+        padding-left: 15px;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr; /* 2 tarjetas por fila */
+    }
+
+    .producto-row {
+        grid-template-columns: 1fr; /* Una columna por input en el modal */
+        gap: 5px;
+    }
+
+    .producto-row button {
+        justify-self: end;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        grid-template-columns: 1fr; /* 1 tarjeta por fila */
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+    }
+
+    .modal-flotante {
+        padding: 15px;
+    }
+}
+
+/* --- ANIMACIÓN --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section { animation: fadeIn 0.5s ease-out; }

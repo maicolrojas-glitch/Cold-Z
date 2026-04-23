@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel Administrativo de Cold Z - Gestión de heladería.">
+    <title>Panel - Cold Z</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="cold_z_logo.png" alt="Logo Cold Z" class="sidebar-logo">
+        </div>
+        <nav>
+            <ul>
+                <li onclick="mostrarSeccion('dashboard')">✪ Dashboard</li>
+                <li onclick="mostrarSeccion('seccion-clientes')">🔥 Clientes</li>
+                <li onclick="mostrarSeccion('seccion-productos')">🐉 Productos</li>
+                <li onclick="mostrarSeccion('seccion-ventas')">🛒 Ventas</li>
+                <li onclick="mostrarSeccion('seccion-reportes')">🉐 Reportes</li>
+                <li onclick="mostrarSeccion('seccion-api')" style="color: #ffcc00;">🌐 Info Global (API)</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header>
+            <h1 id="main-title">Panel Administrativo</h1>
+            <div class="admin-info">
+                <span class="status-dot"></span>
+                <div class="admin">Administrador</div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="content-section">
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <div>
+                        <h3>Clientes</h3>
+                        <p id="card-clientes">0 Registrados</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🍦</div>
+                    <div>
+                        <h3>Productos</h3>
+                        <p id="card-productos">0 Disponibles</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <div>
+                        <h3>Ventas</h3>
+                        <p id="card-ventas">0 Registradas</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <div>
+                        <h3>Ingresos</h3>
+                        <p id="card-ingresos">$0</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-subtitle">Acciones de Registro</h2>
+            <div class="action-grid">
+                <div class="action-box">
+                    <div class="box-header color-clientes">
+                        <span class="icon">👤</span>
+                        <h3>Nuevo Cliente</h3>
+                    </div>
+                    <div class="box-body">
+                        <input type="text" id="regClienteNombre" placeholder="Nombre completo">
+                        <button onclick="guardarCliente()" class="btn-save">Registrar Cliente</button>
+                    </div>
+                </div>
+
+                <div class="action-box">
+                    <div class="box-header color-productos">
+                        <span class="icon">📦</span>
+                        <h3>Nuevo Producto</h3>
+                    </div>
+                    <div class="box-body">
+                        <input type="text" id="regProdNombre" placeholder="Nombre del Producto">
+                        <input type="number" id="regProdPrecio" placeholder="Precio ($)">
+                        <button onclick="guardarProducto()" class="btn-save">Guardar Producto</button>
+                    </div>
+                </div>
+
+                <div class="action-box highlight-venta">
+                    <div class="box-header color-ventas">
+                        <span class="icon">🛒</span>
+                        <h3>Caja Registradora</h3>
+                    </div>
+                    <div class="box-body">
+                        <p>Realiza Ventas Multi-producto.</p>
+                        <button onclick="abrirModalVenta()" class="btn-nueva-venta">INICIAR VENTA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h2>Últimos Movimientos</h2>
+                <div class="table-container">
+                    <table id="tablaVentasPrincipal">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Productos</th>
+                                <th>Cant.</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-clientes" class="content-section" style="display:none;">
+            <div class="table-container">
+                <table id="tablaListaClientes">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="seccion-productos" class="content-section" style="display:none;">
+            <div class="table-container">
+                <table id="tablaListaProductos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="seccion-ventas" class="content-section" style="display:none;">
+            <div class="table-container">
+                <table id="tablaHistorialVentas">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="seccion-api" class="content-section" style="display:none;">
+            <div class="action-grid">
+                <div class="action-box">
+                    <div class="box-header" style="background: #28a745; color: white;">
+                        <span class="icon">💵</span>
+                        <h3>Indicadores Económicos</h3>
+                    </div>
+                    <div class="box-body" style="text-align: center; padding: 30px;">
+                        <p style="color: #666; margin-bottom: 10px;">TRM Colombia (Dólar hoy)</p>
+                        <h2 id="valor-trm" style="font-size: 2.8rem; color: #09077e; margin: 15px 0;">Cargando...</h2>
+                        <p id="fecha-trm" style="font-weight: bold; color: #28a745;">-- / -- / --</p>
+                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                        <button onclick="consultarTRM()" class="btn-save">Actualizar ahora</button>
+                    </div>
+                </div>
+                
+                <div class="action-box">
+                    <div class="box-header" style="background: #09077e; color: white;">
+                        <span class="icon">ℹ️</span>
+                        <h3>Información del Servicio</h3>
+                    </div>
+                    <div class="box-body">
+                        <p>Esta información se obtiene en tiempo real desde la API oficial de indicadores económicos.</p>
+                        <ul style="margin-top: 15px; padding-left: 20px; line-height: 1.6; color: #444;">
+                            <li>Datos de la SuperFinanciera.</li>
+                            <li>Actualización diaria.</li>
+                            <li>Útil para costeo de insumos importados.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccion-reportes" class="content-section" style="display:none;">
+            <div class="action-box">
+                <div class="video-container" style="margin-top:20px;">
+                    <h3>Tutorial de Uso - Cold Z</h3>
+                    <iframe width="100%" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <h3 style="margin-top: 20px;">Resumen General</h3>
+                <p>Las estadísticas se actualizan automáticamente en el Dashboard.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modalVenta" class="modal-overlay">
+        <div class="modal-flotante">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: #09077e;">Registrar Venta</h2>
+                <button onclick="cerrarModalVenta()" style="cursor:pointer; background:none; border:none; font-size: 24px;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="clienteNombre" placeholder="Buscar cliente..." list="listaClientesBusqueda">
+                <div id="contenedorProductos"></div>
+                <button onclick="agregarFila()" class="btn-add" style="margin-top:10px;">+ Agregar Item</button>
+            </div>
+            <div class="modal-footer" style="margin-top:20px; border-top:1px solid #eee; padding-top:15px;">
+                <h3>TOTAL: $<span id="totalVenta">0</span></h3>
+                <button onclick="finalizarVenta()" class="btn-finalizar" style="width:100%; padding:12px; margin-top:10px;">Finalizar Venta</button>
+            </div>
+        </div>
+    </div>
+
+    <datalist id="listaClientesBusqueda"></datalist>
+    <datalist id="listaProductosBusqueda"></datalist>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
